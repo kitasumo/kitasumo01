@@ -3309,6 +3309,10 @@ html body .closing-note > p:not(.closing-last){line-height:1.45 !important;margi
 @media (max-width:383.98px){ html body .kaigyo br.sg-br{display:none !important;} }
 /* 2026-12-01：商品の注意書きを「画像をタップすると…」と同じ茶色に */
 .products .product-note{color:#63351d !important;}
+/* 2026-12-01：値段の枠に小見出し（石鹸／石けん水） */
+#modalPrice .mp-head{grid-column:1 / -1;font-size:.82em;font-weight:700;opacity:.75;margin-top:6px;border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:1px;margin-bottom:2px;}
+#modalPrice .mp-head:first-child{margin-top:0;}
+#modalPrice .mp-grid .mp-l{padding-left:.6em;}
 </style>
 </head>
 
@@ -3428,7 +3432,7 @@ html body .closing-note > p:not(.closing-last){line-height:1.45 !important;margi
       <img class="product-image"
         src="sopa-w-l.jpg"
         alt="リサイクル石鹸"
-        onclick="openImage(this.src, 'リサイクル石鹸', '<span class=nowrap>使い終わった</span><span class=nowrap>食用油を再利用して作った、</span><span class=nowrap>リサイクル石鹸です。</span><br><br><span class=nowrap>お洗濯・</span><span class=nowrap>お掃除・</span><span class=nowrap>食器洗いに</span><span class=nowrap>お使いいただけます。</span><br><span class=nowrap>物価高の今、</span><span class=nowrap>お求めやすい価格で</span><span class=nowrap>販売しています。</span><br><span class=nowrap>ぜひ</span><span class=nowrap>お試しください。</span><br><br>1個　80円（税込み）<br>お徳用5個入り　300円（税込み）<br>石けん水（500g）1本　250円（税込み）<br>石けん水 2本　400円（税込み）<br>石けん水 3本　500円（税込み）')">
+        onclick="openImage('soap-set2-w-l.jpg', 'リサイクル石鹸', '<span class=nowrap>使い終わった</span><span class=nowrap>食用油を再利用して作った、</span><span class=nowrap>リサイクル石鹸です。</span><br><br><span class=nowrap>お洗濯・</span><span class=nowrap>お掃除・</span><span class=nowrap>食器洗いに</span><span class=nowrap>お使いいただけます。</span><br><span class=nowrap>物価高の今、</span><span class=nowrap>お求めやすい価格で</span><span class=nowrap>販売しています。</span><br><span class=nowrap>ぜひ</span><span class=nowrap>お試しください。</span><br><br><span class=nowrap>石けん水は、</span><span class=nowrap>石鹸を使いやすいように</span><span class=nowrap>水に溶かしたものです。</span><br><br>【石鹸】<br>1個　80円（税込み）<br>お徳用5個入り　300円（税込み）<br>【石けん水（500g）】<br>1本　250円（税込み）<br>2本　400円（税込み）<br>3本　500円（税込み）')">
     </div>
   </div>
 
@@ -3669,6 +3673,7 @@ function openImage(src, title = "", description = ""){
   var lines = String(description).split("<br>"), price = [], rest = [];
   for (var i = 0; i < lines.length; i++){
     var t = lines[i];
+    if (/^【.*】$/.test(t) && /[0-9,]+円/.test(lines[i+1]||"")){ price.push(t); if (rest[rest.length-1] !== "\u0000") rest.push("\u0000"); continue; }
     if (/[0-9,]+円/.test(t) || (price.length && /^※.*価格変動/.test(t) && rest.length && rest[rest.length-1] === "\u0000")){
       price.push(t); if (rest[rest.length-1] !== "\u0000") rest.push("\u0000");
     } else rest.push(t);
@@ -3681,6 +3686,7 @@ function openImage(src, title = "", description = ""){
   if (yen.length > 1){
     pe.innerHTML = '<span class="mp-grid">' + price.map(function(x){
       var m = x.match(/^(.*?)([0-9,]+円.*)$/);
+      if (/^【.*】$/.test(x)) return '<span class="mp-head">'+x.slice(1,-1)+'</span>';
       if (!m) return '<small class="mp-note">'+x+'</small>';
       return '<span class="mp-l">'+(m[1].trim() || '単品')+'</span><span class="mp-r">'+m[2]+'</span>';
     }).join("") + '</span>';
