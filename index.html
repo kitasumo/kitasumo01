@@ -3216,6 +3216,15 @@ html body .products .buy-wrap.shop2 p.shop2-lead{font-size:16.5px !important;fon
   #modalPrice{margin-left:24px !important;margin-right:auto !important;align-self:flex-start !important;}
   #modalDescription{display:block !important;margin-left:24px !important;margin-right:24px !important;max-width:none !important;text-align:left !important;align-self:stretch !important;}
 }
+/* 2026-12-03：スマホの商品拡大で、説明が長い商品（石鹸）の写真が縦につぶれないように。
+   写真は縮めず、入りきらない説明は下にスクロールして読む（短い商品は今まで通り真ん中） */
+@media screen and (max-width:699px), screen and (max-width:1024px) and (hover:none), screen and (max-width:1024px) and (pointer:coarse){
+  .modal.show{overflow-y:auto !important;justify-content:flex-start !important;-webkit-overflow-scrolling:touch;}
+  .modal.show::before,.modal.show::after{content:"";flex:1 0 0;}
+  .modal img{flex-shrink:0 !important;}
+  .modal-info > *{flex-shrink:0;}
+  #modalTitle,#modalPrice,#modalDescription{flex-shrink:0 !important;}
+}
 /* 2026-11-22：ブログのバナーをスリムに */
 .sns .blog-band-text{padding-top:9px !important;padding-bottom:9px !important;}
 .sns .blog-band-sub{font-size:9.5px !important;line-height:1.2 !important;}
@@ -3702,6 +3711,7 @@ function openImage(src, title = "", description = ""){
   pe.style.display = price.length ? "" : "none";
   document.getElementById("modalDescription").innerHTML = rest.join("<br>");
   document.getElementById("imageModal").classList.add("show");
+  document.getElementById("imageModal").scrollTop = 0;
 }
 
 function closeImage(){
