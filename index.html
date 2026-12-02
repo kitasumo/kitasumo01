@@ -3667,7 +3667,13 @@ html body .closing-note > p:not(.closing-last){line-height:1.45 !important;margi
 
 <script>
 function openImage(src, title = "", description = ""){
-  document.getElementById("modalImage").src = src;
+  var mi = document.getElementById("modalImage");
+  if (mi.getAttribute("src") !== src){
+    mi.style.opacity = "0";
+    mi.onload = function(){ mi.style.opacity = ""; };
+    mi.src = src;
+    if (mi.complete) mi.style.opacity = "";
+  }
   document.getElementById("modalTitle").textContent = title;
   // 値段の行（〇〇円…と、そのすぐ下の※価格変動）を抜き出して、題名のすぐ下にそろえて表示
   var lines = String(description).split("<br>"), price = [], rest = [];
@@ -4012,6 +4018,20 @@ document.getElementById("jumpBottom").addEventListener("click", function(){
   function show(){ pj.classList.remove("pj-hide"); clearTimeout(t); t=setTimeout(function(){ pj.classList.add("pj-hide"); },1800); }
   window.addEventListener("scroll",show,{passive:true});
   pj.addEventListener("touchstart",show,{passive:true});
+})();
+</script>
+<script>
+/* 2026-12-03：商品の拡大写真を、ページを開いたあと先に読み込んでおく（タップしてすぐ出るように） */
+(function(){
+  function pre(){
+    var seen = {};
+    document.querySelectorAll('.product-image[onclick]').forEach(function(el){
+      var m = (el.getAttribute('onclick')||'').match(/openImage\('([^']+)'/);
+      if (m && !seen[m[1]]){ seen[m[1]] = 1; var im = new Image(); im.decoding = 'async'; im.src = m[1]; }
+    });
+  }
+  function later(){ ('requestIdleCallback' in window) ? requestIdleCallback(pre, {timeout:3000}) : setTimeout(pre, 1500); }
+  if (document.readyState === 'complete') later(); else window.addEventListener('load', later);
 })();
 </script>
 </body>
