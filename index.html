@@ -3322,6 +3322,11 @@ html body .closing-note > p:not(.closing-last){line-height:1.45 !important;margi
 #modalPrice .mp-head{grid-column:1 / -1;font-size:.82em;font-weight:700;opacity:.75;margin-top:6px;border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:1px;margin-bottom:2px;}
 #modalPrice .mp-head:first-child{margin-top:0;}
 #modalPrice .mp-grid .mp-l{padding-left:.6em;}
+/* 2026-12-03：スマホの商品拡大は、どの商品も写真を×の下からそろえて表示（×に写真がかからない） */
+@media screen and (max-width:699px), screen and (max-width:1024px) and (hover:none), screen and (max-width:1024px) and (pointer:coarse){
+  .modal.show{justify-content:flex-start !important;padding-top:66px !important;padding-bottom:24px !important;}
+  .modal.show::before,.modal.show::after{display:none !important;content:none !important;}
+}
 </style>
 </head>
 
@@ -3473,7 +3478,7 @@ html body .closing-note > p:not(.closing-last){line-height:1.45 !important;margi
     <img class="product-image"
          src="sobagara-pillow-w-l.jpg"
          alt="そばがら枕"
-         onclick="openImage('sobagara-pillow3-w-l.jpg', 'そばがら枕', '<span class=nowrap>幌加内産の</span><span class=nowrap>天然そばがら100％、</span><span class=nowrap>化学素材を</span><span class=nowrap>使わない</span><span class=nowrap>手作り枕です。</span><br><span class=nowrap>粒が</span><span class=nowrap>頭の形に</span><span class=nowrap>なじみ、</span><span class=nowrap>通気性もよく</span><span class=nowrap>蒸れにくいのが</span><span class=nowrap>特長です。</span><br><span class=nowrap>高さの調整や</span><span class=nowrap>サイズオーダーも</span><span class=nowrap>可能です。</span><br><br>1,000円〜（税込み）<br>※サイズにより価格変動します。<br><br><span class=nowrap>※そばがらは</span><span class=nowrap>湿気を吸うため、</span><span class=nowrap>ときどき</span><span class=nowrap>天日干しを</span><span class=nowrap>してください。</span><br><span class=nowrap>※そばアレルギーの方は</span><span class=nowrap>お控えください。</span>')">
+         onclick="openImage(this.src, 'そばがら枕', '<span class=nowrap>幌加内産の</span><span class=nowrap>天然そばがら100％、</span><span class=nowrap>化学素材を</span><span class=nowrap>使わない</span><span class=nowrap>手作り枕です。</span><br><span class=nowrap>粒が</span><span class=nowrap>頭の形に</span><span class=nowrap>なじみ、</span><span class=nowrap>通気性もよく</span><span class=nowrap>蒸れにくいのが</span><span class=nowrap>特長です。</span><br><span class=nowrap>高さの調整や</span><span class=nowrap>サイズオーダーも</span><span class=nowrap>可能です。</span><br><br>1,000円〜（税込み）<br>※サイズにより価格変動します。<br><br><span class=nowrap>※そばがらは</span><span class=nowrap>湿気を吸うため、</span><span class=nowrap>ときどき</span><span class=nowrap>天日干しを</span><span class=nowrap>してください。</span><br><span class=nowrap>※そばアレルギーの方は</span><span class=nowrap>お控えください。</span>')">
   </div>
 </div>
 
