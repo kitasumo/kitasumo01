@@ -3327,6 +3327,10 @@ html body .closing-note > p:not(.closing-last){line-height:1.45 !important;margi
   .modal.show{justify-content:flex-start !important;padding-top:66px !important;padding-bottom:24px !important;}
   .modal.show::before,.modal.show::after{display:none !important;content:none !important;}
 }
+/* 2026-12-03：PCのブログのバナーで、チーズの写真が大きく拡大されて見えにくいのを直す（写真を小さくして中央右に、両端は焦げ茶にぼかす） */
+@media screen and (min-width:1025px), screen and (min-width:700px) and (hover:hover) and (pointer:fine){
+.sns .blog-band{background:linear-gradient(90deg,rgba(60,36,22,1) 0%,rgba(60,36,22,1) 50%,rgba(60,36,22,.15) 62%,rgba(60,36,22,.15) 76%,rgba(60,36,22,1) 84%,rgba(60,36,22,1) 100%),url("cheese-smoke-new1-w-l.jpg") right 140px top 58%/270px auto no-repeat,#3c2416 !important;}
+}
 </style>
 </head>
 
