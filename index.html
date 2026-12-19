@@ -3334,6 +3334,16 @@ html body .closing-note > p:not(.closing-last){line-height:1.45 !important;margi
 }
 /* 2026-12-08：石鹸の製造工程の写真は4枠なので、スライドで切れずに全体が見えるように */
 .activity-images img[src="soap-process4-w-l.jpg"]{object-fit:contain !important;background:transparent;}
+/* 2026-12-20：スマホは活動写真をスワイプで切りかえ（矢印ボタンは消す）。PCは矢印のまま */
+.howto-sp{display:none;}
+.activity-dot{cursor:pointer;}
+@media screen and (max-width:699px), screen and (max-width:1024px) and (hover:none), screen and (max-width:1024px) and (pointer:coarse){
+  .activity-slider .activity-arrow{display:none !important;}
+  .howto-pc{display:none;}
+  .howto-sp{display:inline;}
+  .activity-slider .activity-images{touch-action:pan-y;overflow:hidden;}
+  .activity-slider .activity-images img{will-change:transform;}
+}
 </style>
 </head>
 
@@ -3387,7 +3397,7 @@ html body .closing-note > p:not(.closing-last){line-height:1.45 !important;margi
   <button class="activity-tab">出店</button>
   <button class="activity-tab">その他の活動</button>
 </div>
-    <p class="activity-howto">ボタンを押すと、活動の写真がご覧いただけます。<br><span style="color:#c66a2b;">写真は ‹ › で切りかえられます。</span></p>
+    <p class="activity-howto">ボタンを押すと、活動の写真がご覧いただけます。<br><span style="color:#c66a2b;"><span class="howto-pc">写真は ‹ › で切りかえられます。</span><span class="howto-sp">写真は左右にスワイプで切りかえられます。</span></span></p>
     <div class="activity-slider">
       <button class="activity-arrow prev">‹</button>
      <div class="activity-images">
@@ -4053,6 +4063,54 @@ document.getElementById("jumpBottom").addEventListener("click", function(){
   }
   function later(){ ('requestIdleCallback' in window) ? requestIdleCallback(pre, {timeout:3000}) : setTimeout(pre, 1500); }
   if (document.readyState === 'complete') later(); else window.addEventListener('load', later);
+})();
+</script>
+<script>
+/* 2026-12-20：活動写真をインスタのように指で左右スワイプして切りかえ、下の点のタップでも切りかえ */
+(function(){
+  var wrap=document.querySelector('.activity-slider .activity-images');
+  var dots=document.querySelector('.activity-slider .activity-dots');
+  if(!wrap) return;
+  function cur(){ return [].find.call(wrap.querySelectorAll('img'),function(i){return i.style.display!=='none';}); }
+  var x0=0,y0=0,dx=0,mode=0,img=null,W=1;
+  wrap.addEventListener('touchstart',function(e){
+    if(e.touches.length!==1) return;
+    x0=e.touches[0].clientX; y0=e.touches[0].clientY; dx=0; mode=0;
+    img=cur(); W=wrap.clientWidth||300;
+    if(img){ img.style.transition='none'; }
+  },{passive:true});
+  wrap.addEventListener('touchmove',function(e){
+    if(!img) return;
+    var mx=e.touches[0].clientX-x0, my=e.touches[0].clientY-y0;
+    if(!mode){ if(Math.abs(mx)>8||Math.abs(my)>8) mode=Math.abs(mx)>Math.abs(my)?1:2; }
+    if(mode===1){ dx=mx; img.style.transform='translateX('+dx+'px)'; img.style.opacity=String(1-Math.min(Math.abs(dx)/W,1)*0.35); }
+  },{passive:true});
+  function end(){
+    if(!img) return;
+    var el=img; img=null;
+    if(mode===1 && Math.abs(dx)>Math.min(60,W*0.18)){
+      var dir=dx<0?1:-1;
+      el.style.transition='transform .18s ease-out, opacity .18s ease-out';
+      el.style.transform='translateX('+(-dir*W)+'px)'; el.style.opacity='0';
+      setTimeout(function(){
+        changeActivity(activityIndex+dir);
+        var n=cur(); if(!n) return;
+        n.style.transition='none'; n.style.transform='translateX('+(dir*W*0.6)+'px)'; n.style.opacity='0.3';
+        void n.offsetWidth;
+        n.style.transition='transform .22s ease-out, opacity .22s ease-out';
+        n.style.transform=''; n.style.opacity='';
+      },170);
+    } else {
+      el.style.transition='transform .2s ease-out, opacity .2s ease-out';
+      el.style.transform=''; el.style.opacity='';
+    }
+    mode=0; dx=0;
+  }
+  wrap.addEventListener('touchend',end); wrap.addEventListener('touchcancel',end);
+  if(dots) dots.addEventListener('click',function(e){
+    var d=e.target.closest('.activity-dot'); if(!d) return;
+    var i=[].indexOf.call(dots.children,d); if(i>=0 && i!==activityIndex) changeActivity(i);
+  });
 })();
 </script>
 </body>
