@@ -3350,6 +3350,11 @@ html body .closing-note > p:not(.closing-last){line-height:1.45 !important;margi
   .activities .activity-slider .activity-images,
   .activities .activity-slider .activity-images img{height:auto !important;aspect-ratio:10/9;width:100% !important;max-width:100% !important;}
 }
+/* 2026-12-20：スマホの商品拡大で、商品によって写真の大きさが変わる（iPhoneのSafariで説明が短い商品だけ縮む）のを直す。
+   写真は全部正方形なので、どの商品も画面幅いっぱいの正方形に固定する（読み込み中も場所を確保） */
+@media screen and (max-width:699px), screen and (max-width:1024px) and (hover:none), screen and (max-width:1024px) and (pointer:coarse){
+  .modal #modalImage{width:99vw !important;max-width:99vw !important;height:99vw !important;max-height:none !important;aspect-ratio:1/1;flex:0 0 auto !important;align-self:center !important;object-fit:contain;}
+}
 </style>
 </head>
 
